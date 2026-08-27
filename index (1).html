@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOSP 3150: Hospitality & Tourism Marketing Simulator | Utah Tech University</title>
+    <style>
+        :root {
+            --navy: #102C57;
+            --navy-light: #1B365D;
+            --crimson: #BA0C2F;
+            --crimson-hover: #9E0A28;
+            --accent: #E87722;
+            --light-bg: #F4F7FA;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: #FFFFFF;
+            padding: 24px 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            color: #CBD5E1;
+            margin-top: 4px;
+        }
+
+        .badge-tag {
+            background-color: var(--crimson);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .badge-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-pill {
+            background: rgba(255, 255, 255, 0.15);
+            color: #F8FAFC;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        /* Navigation Tabs */
+        .tab-nav {
+            display: flex;
+            background: #E2E8F0;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 20px;
+            gap: 4px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 11px 16px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-align: center;
+            font-size: 0.88rem;
+        }
+
+        .tab-btn.active {
+            background: var(--card-bg);
+            color: var(--navy);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--crimson);
+            font-weight: 700;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--text-dark);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 22px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* KPI Display Cards */
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            border-top: 4px solid var(--navy);
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-card.highlight {
+            border-top-color: var(--crimson);
+        }
+
+        .kpi-card.accent {
+            border-top-color: var(--accent);
+        }
+
+        .kpi-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .kpi-value {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .kpi-sub {
+            font-size: 0.78rem;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-warning { color: var(--warning); }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            margin: 12px 0;
+        }
+
+        .data-table th, .data-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            background-color: #F1F5F9;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .data-table tr:hover {
+            background-color: #F8FAFC;
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Form Controls */
+        .slider-group {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .slider-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 0.86rem;
+        }
+
+        .slider-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .slider-val {
+            font-weight: 700;
+            color: var(--crimson);
+        }
+
+        .slider-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 4px;
+            background: #CBD5E1;
+            outline: none;
+            accent-color: var(--crimson);
+            cursor: pointer;
+        }
+
+        /* Budget Counter Alert */
+        .budget-banner {
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .budget-valid {
+            background-color: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .budget-over {
+            background-color: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        /* Scenario Decisions */
+        .scenario-box {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--navy);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .scenario-title {
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+        }
+
+        .scenario-desc {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .option-label {
+            display: block;
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 0.84rem;
+            transition: all 0.15s ease;
+        }
+
+        .option-label:hover {
+            border-color: var(--navy);
+            background: #EFF6FF;
+        }
+
+        .option-label input {
+            margin-right: 8px;
+            accent-color: var(--crimson);
+        }
+
+        /* Textarea and Buttons */
+        textarea {
+            width: 100%;
+            height: 90px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 2px rgba(16, 44, 87, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--crimson);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.88rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--crimson-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 1px solid var(--navy);
+            margin-left: 8px;
+        }
+
+        .btn-outline:hover {
+            background: #F1F5F9;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1E293B;
+            color: #FFFFFF;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-title">
+                <span class="badge-tag">Utah Tech University • HOSP 3150</span>
+                <h1>Annual Marketing Plan & Revenue Strategy Simulator</h1>
+                <p>Hospitality & Tourism Marketing Laboratory (Fall 2026) • Aligned with Chapter 18</p>
+                <div class="badge-bar">
+                    <span class="badge-pill">Property: The Grandview Resort (250 Keys)</span>
+                    <span class="badge-pill">Affiliation: Marriott Autograph Collection</span>
+                    <span class="badge-pill">CompSet RevPAR: $154.00 (Fair Share = 100)</span>
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <span style="font-size: 0.85rem; color: #E2E8F0;">Instructor: <strong>Dr. Saeed Vayghan, Ph.D.</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('brief', this)">1. Case Brief & Baseline STR Data</button>
+            <button class="tab-btn" onclick="switchTab('simulator', this)">2. Marketing Budget & Pricing Allocator</button>
+            <button class="tab-btn" onclick="switchTab('scenarios', this)">3. Quarterly Strategic Disruptions</button>
+            <button class="tab-btn" onclick="switchTab('submission', this)">4. Student Canvas Report Generator</button>
+        </div>
+
+        <!-- TAB 1: CASE BRIEF -->
+        <div id="brief" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🏨 Property & Competitive Environment Dossier</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Sections II & III: Corporate Connection & SWOT Context</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--navy); margin-bottom: 8px;">Asset Profile & Corporate Mission</h4>
+                        <p style="font-size: 0.86rem; color: #334155; margin-bottom: 12px;">
+                            <strong>The Grandview Resort & Conference Center</strong> is a 250-room upper-upscale property affiliated with Marriott's Autograph Collection, located in a premier mountain/desert gateway destination. Key facilities include:
+                        </p>
+                        <ul style="font-size: 0.84rem; color: #334155; padding-left: 20px; margin-bottom: 12px;">
+                            <li><strong>Rooms:</strong> 250 keys (200 deluxe rooms, 50 luxury spa suites)</li>
+                            <li><strong>Meeting Facilities:</strong> 18,000 sq. ft. of flexible ballroom and breakout space</li>
+                            <li><strong>Ancillary Amenities:</strong> 18-hole championship golf course, destination wellness spa, and 2 signature dining venues</li>
+                            <li><strong>Corporate Goal:</strong> Accelerate high-yield direct Marriott Bonvoy channel share, boost shoulder-season RevPAR, and lift STR RevPAR Index (RGI) above fair share (100.0).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--navy); margin-bottom: 8px;">Baseline STR Benchmark Audit (Last Year)</h4>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Performance Metric</th>
+                                    <th class="num">Grandview Resort</th>
+                                    <th class="num">CompSet Benchmark</th>
+                                    <th class="num">Index Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Occupancy %</strong></td>
+                                    <td class="num">68.0% (62,050 RNs)</td>
+                                    <td class="num">71.5%</td>
+                                    <td class="num"><strong class="text-danger">MPI: 95.1</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Average Daily Rate (ADR)</strong></td>
+                                    <td class="num">$215.00</td>
+                                    <td class="num">$212.50</td>
+                                    <td class="num"><strong class="text-success">ARI: 101.2</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>RevPAR</strong></td>
+                                    <td class="num"><strong>$146.20</strong></td>
+                                    <td class="num"><strong>$152.00</strong></td>
+                                    <td class="num"><strong class="text-danger">RGI: 96.2</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Room Revenue</strong></td>
+                                    <td class="num">$13,340,750</td>
+                                    <td class="num">—</td>
+                                    <td class="num">—</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📊 Customer Segmentation & Profitability Analysis</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Section IV: Market Segment Contribution</span>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Customer Segment</th>
+                            <th>Primary Booking Channels</th>
+                            <th class="num">Baseline Room Nights</th>
+                            <th class="num">Baseline ADR</th>
+                            <th class="num">Acquisition / OTA Cost %</th>
+                            <th class="num">Net Realized ADR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Transient Leisure (FIT)</strong></td>
+                            <td>Marriott Direct Web/App (60%), Expedia/Booking.com (40%)</td>
+                            <td class="num">26,000 (41.9%)</td>
+                            <td class="num">$245.00</td>
+                            <td class="num">12.5% avg</td>
+                            <td class="num"><strong>$214.38</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Corporate Individual</strong></td>
+                            <td>GDS / Negotiated Corporate Portal / Marriott Direct</td>
+                            <td class="num">14,000 (22.6%)</td>
+                            <td class="num">$210.00</td>
+                            <td class="num">8.0% avg</td>
+                            <td class="num"><strong>$193.20</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Group & Association (MICE)</strong></td>
+                            <td>Direct Sales Team RFP / Cvent / Site Inspections</td>
+                            <td class="num">16,050 (25.9%)</td>
+                            <td class="num">$185.00</td>
+                            <td class="num">4.5% avg</td>
+                            <td class="num"><strong>$176.68</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wholesale / Group Tour (GIT)</strong></td>
+                            <td>Inbound Tour Operators / Series Contracts</td>
+                            <td class="num">6,000 (9.6%)</td>
+                            <td class="num">$155.00</td>
+                            <td class="num">20.0% contracted</td>
+                            <td class="num"><strong>$124.00</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
+                    * MICE group attendees generate an additional $85.00/room-night in Banquet Food & Beverage spend and meeting space rentals.
+                </p>
+            </div>
+        </div>
+
+        <!-- TAB 2: INTERACTIVE SIMULATOR -->
+        <div id="simulator" class="tab-content">
+            <!-- Dynamic KPI Banner -->
+            <div class="grid-4" style="margin-bottom: 20px;">
+                <div class="kpi-card highlight">
+                    <div class="kpi-label">Forecasted Occupancy</div>
+                    <div class="kpi-value" id="kpi-occ">68.0%</div>
+                    <div class="kpi-sub" id="kpi-occ-diff">+0.0% vs Baseline</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Forecasted ADR</div>
+                    <div class="kpi-value" id="kpi-adr">$215.00</div>
+                    <div class="kpi-sub" id="kpi-adr-diff">Baseline: $215.00</div>
+                </div>
+                <div class="kpi-card highlight">
+                    <div class="kpi-label">Forecasted RevPAR</div>
+                    <div class="kpi-value" id="kpi-revpar">$146.20</div>
+                    <div class="kpi-sub" id="kpi-revpar-diff">Target: > $155.00</div>
+                </div>
+                <div class="kpi-card accent">
+                    <div class="kpi-label">STR RevPAR Index (RGI)</div>
+                    <div class="kpi-value" id="kpi-rgi">96.2</div>
+                    <div class="kpi-sub" id="kpi-rgi-status">Underperforming CompSet (100 = Fair Share)</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- Left Column: Budget Allocator -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">💰 Marketing Budget Allocation</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--navy);">Max Budget: $350,000</span>
+                    </div>
+
+                    <div id="budget-banner" class="budget-banner budget-valid">
+                        <span>Total Allocated: <span id="total-allocated">$350,000</span></span>
+                        <span>Remaining: <span id="budget-remaining">$0</span></span>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">1. Marriott Bonvoy & Brand Direct Co-op</span>
+                            <span class="slider-val" id="val-b1">$70,000</span>
+                        </div>
+                        <div class="slider-desc">Direct loyalty campaigns, points promotions & app placements. Drives high-net FIT direct bookings.</div>
+                        <input type="range" id="slider-b1" min="20000" max="150000" step="5000" value="70000" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">2. Paid Digital, Google Metasearch & SEM</span>
+                            <span class="slider-val" id="val-b2">$85,000</span>
+                        </div>
+                        <div class="slider-desc">Google Hotel Ads, TripAdvisor metasearch & non-brand keyword ads. Captures bottom-funnel demand.</div>
+                        <input type="range" id="slider-b2" min="30000" max="150000" step="5000" value="85000" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">3. Social, Lifestyle & Influencer Content</span>
+                            <span class="slider-val" id="val-b3">$45,000</span>
+                        </div>
+                        <div class="slider-desc">Instagram/TikTok travel creators & resort lifestyle video campaigns. Boosts weekend leisure occupancy.</div>
+                        <input type="range" id="slider-b3" min="10000" max="80000" step="5000" value="45000" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">4. MICE Sales Trade Shows & Cvent Ads</span>
+                            <span class="slider-val" id="val-b4">$90,000</span>
+                        </div>
+                        <div class="slider-desc">IMEX/MPI booths, Cvent Diamond placement & planner Fam trips. Drives weekday corporate group blocks.</div>
+                        <input type="range" id="slider-b4" min="30000" max="150000" step="5000" value="90000" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">5. Local PR, Events & DMO Co-op</span>
+                            <span class="slider-val" id="val-b5">$30,000</span>
+                        </div>
+                        <div class="slider-desc">Regional Tourism Board partnerships, culinary festivals & local media coverage.</div>
+                        <input type="range" id="slider-b5" min="10000" max="60000" step="5000" value="30000" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">6. Strategic Contingency Reserve</span>
+                            <span class="slider-val" id="val-b6">$30,000</span>
+                        </div>
+                        <div class="slider-desc">Unallocated flexible reserve for shoulder season flash promotions or competitive defense.</div>
+                        <input type="range" id="slider-b6" min="0" max="60000" step="5000" value="30000" oninput="updateSim()">
+                    </div>
+                </div>
+
+                <!-- Right Column: Segment Pricing & Channel Mix Strategy -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">🎯 Segment Pricing Strategy (ADR Targets)</span>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Section VI: Pricing & Product Strategy</span>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Transient Leisure (FIT) Target ADR</span>
+                            <span class="slider-val" id="val-p1">$245.00</span>
+                        </div>
+                        <div class="slider-desc">Higher ADR increases room yield but may soften weekend volume if priced above competitive resort thresholds.</div>
+                        <input type="range" id="slider-p1" min="200" max="300" step="5" value="245" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Corporate Individual Target ADR</span>
+                            <span class="slider-val" id="val-p2">$210.00</span>
+                        </div>
+                        <div class="slider-desc">Negotiated corporate accounts. Rates above $225 risk losing volume to downtown business competitors.</div>
+                        <input type="range" id="slider-p2" min="180" max="250" step="5" value="210" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Group & Association (MICE) Target ADR</span>
+                            <span class="slider-val" id="val-p3">$185.00</span>
+                        </div>
+                        <div class="slider-desc">Competitive bidding for 50-200 room blocks. Generates $85/RN in auxiliary Banquet F&B spend.</div>
+                        <input type="range" id="slider-p3" min="160" max="220" step="5" value="185" oninput="updateSim()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Wholesale Tour (GIT) Target ADR</span>
+                            <span class="slider-val" id="val-p4">$155.00</span>
+                        </div>
+                        <div class="slider-desc">Guaranteed base-load series tours. Low ADR, but contracts 500+ room nights per month in advance.</div>
+                        <input type="range" id="slider-p4" min="130" max="180" step="5" value="155" oninput="updateSim()">
+                    </div>
+
+                    <hr style="border: none; border-top: 1px solid var(--border-color); margin: 16px 0;">
+
+                    <h4 style="color: var(--navy); margin-bottom: 10px;">Projected Commercial Financial Summary</h4>
+                    <table class="data-table">
+                        <tbody>
+                            <tr>
+                                <td>Gross Room Revenue:</td>
+                                <td class="num" id="fin-gross-rev">$13,340,750</td>
+                            </tr>
+                            <tr>
+                                <td>Banquet F&B & Ancillary Revenue:</td>
+                                <td class="num" id="fin-fb-rev">$4,864,250</td>
+                            </tr>
+                            <tr>
+                                <td>Total Property Revenue:</td>
+                                <td class="num" style="font-weight: 700; color: var(--navy);" id="fin-tot-rev">$18,205,000</td>
+                            </tr>
+                            <tr>
+                                <td>Est. Distribution & Acquisition Costs:</td>
+                                <td class="num text-danger" id="fin-acq-cost">-$1,482,500</td>
+                            </tr>
+                            <tr>
+                                <td>Marketing Department Operating Budget:</td>
+                                <td class="num text-danger" id="fin-mktg-exp">-$350,000</td>
+                            </tr>
+                            <tr style="background: #F1F5F9; font-weight: 700;">
+                                <td>Net Commercial Margin:</td>
+                                <td class="num" style="color: var(--success); font-size: 1rem;" id="fin-net-margin">$16,372,500</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SCENARIO EVENTS -->
+        <div id="scenarios" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">⚡ Quarterly Strategic Decision Challenges</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Section VIII: Marketing Control & Contingency Action</span>
+                </div>
+                <p style="font-size: 0.86rem; color: #334155; margin-bottom: 16px;">
+                    During annual execution, real-world market disruptions occur. Select your strategic response for each quarter below. Your choices dynamically impact your forecasted performance and will be recorded in your submission report.
+                </p>
+
+                <!-- Scenario 1 -->
+                <div class="scenario-box">
+                    <div class="scenario-title">1. Q1 Challenge: Tech Association Attrition Threat</div>
+                    <div class="scenario-desc">
+                        A regional software association holding a 600-room-night block in March notifies you that company travel freezes are causing attendee registrations to track 25% below forecast. They request concessions to avoid canceling the contract.
+                    </div>
+                    <label class="option-label">
+                        <input type="radio" name="scen1" value="A" checked onchange="updateSim()">
+                        <strong>Option A:</strong> Offer a 10% room rate reduction across all attendees and free high-speed Wi-Fi in the ballroom.
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scen1" value="B" onchange="updateSim()">
+                        <strong>Option B:</strong> Maintain contracted room rates, but provide a $5,000 master-account F&B credit and grant 2x Marriott Bonvoy planner points.
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scen1" value="C" onchange="updateSim()">
+                        <strong>Option C:</strong> Strictly enforce the contracted 80% attrition clause penalty with zero concessions.
+                    </label>
+                </div>
+
+                <!-- Scenario 2 -->
+                <div class="scenario-box">
+                    <div class="scenario-title">2. Q2 Opportunity: OTA Flash-Sale Pitch for Shoulder Season</div>
+                    <div class="scenario-desc">
+                        Expedia proposes a premier homepage feature in May to deliver 1,200 incremental room nights, but demands a 22% commission rate (vs. standard 15%).
+                    </div>
+                    <label class="option-label">
+                        <input type="radio" name="scen2" value="A" checked onchange="updateSim()">
+                        <strong>Option A:</strong> Accept the flash sale to secure guaranteed volume during the soft shoulder month.
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scen2" value="B" onchange="updateSim()">
+                        <strong>Option B:</strong> Decline Expedia; allocate $15,000 from the Contingency Reserve to drive regional Google SEM & Meta ads.
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scen2" value="C" onchange="updateSim()">
+                        <strong>Option C:</strong> Create a direct "Stay 3, Get 4th Free" package bundled with resort spa/golf credits exclusively on the Marriott Bonvoy portal.
+                    </label>
+                </div>
+
+                <!-- Scenario 3 -->
+                <div class="scenario-box">
+                    <div class="scenario-title">3. Q3 Shift: New Daily Direct Feeder Flight from Chicago (ORD)</div>
+                    <div class="scenario-desc">
+                        SkyWest/Delta launches a new daily nonstop route connecting Chicago O'Hare directly to your regional airport.
+                    </div>
+                    <label class="option-label">
+                        <input type="radio" name="scen3" value="A" checked onchange="updateSim()">
+                        <strong>Option A:</strong> Launch a $20,000 co-op digital campaign with the local Tourism Board targeting Midwest leisure travelers.
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scen3" value="B" onchange="updateSim()">
+                        <strong>Option B:</strong> Dispatch sales managers on a dedicated 4-day sales blitz to Chicago corporate meeting planners and associations.
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scen3" value="C" onchange="updateSim()">
+                        <strong>Option C:</strong> Maintain the existing plan with no geographic marketing adjustments.
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: CANVAS SUBMISSION REPORT -->
+        <div id="submission" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📝 Student Marketing Plan & Simulation Submission Report</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Canvas Participation & Project Credit</span>
+                </div>
+                <p style="font-size: 0.86rem; color: #334155; margin-bottom: 14px;">
+                    Review your generated plan metrics and write your strategic rationale below. Click <strong>"Copy Report for Canvas"</strong> to copy your formatted submission directly into the Canvas assignment text box.
+                </p>
+
+                <div class="grid-2">
+                    <div>
+                        <label style="font-weight: 700; font-size: 0.86rem; color: var(--navy);">
+                            Strategic Plan Summary & Rationale (3-4 sentences explaining budget & pricing logic):
+                        </label>
+                        <textarea id="student-rationale" oninput="generateCanvasReport()" placeholder="Explain why you allocated funds to specific channels and how your pricing strategy balances occupancy vs. rate to beat the CompSet..."></textarea>
+                    </div>
+                    <div>
+                        <label style="font-weight: 700; font-size: 0.86rem; color: var(--navy);">
+                            Student Identification:
+                        </label>
+                        <div style="display: flex; gap: 10px; margin-top: 8px;">
+                            <input type="text" id="student-name" oninput="generateCanvasReport()" placeholder="Student Full Name" style="flex: 1; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.85rem;">
+                            <input type="text" id="student-id" oninput="generateCanvasReport()" placeholder="Student ID / D#" style="flex: 1; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.85rem;">
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 16px 0;">
+
+                <div id="canvas-export-box" style="background: #1E293B; color: #F8FAFC; padding: 18px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-size: 0.82rem; white-space: pre-wrap; max-height: 260px; overflow-y: auto; line-height: 1.45;">
+Generating report...
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 10px;">
+                    <button class="btn" onclick="copyReport()">
+                        📋 Copy Report for Canvas
+                    </button>
+                    <button class="btn btn-outline" onclick="downloadReport()">
+                        💾 Download Text File
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-msg">✅ Exit Ticket copied to clipboard! Paste directly into Canvas.</div>
+
+    <script>
+        // Tab switching function
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
+            
+            if (btnElement) {
+                btnElement.classList.add('active');
+            } else {
+                const btn = document.querySelector('[onclick*="' + tabId + '"]');
+                if (btn) btn.classList.add('active');
+            }
+
+            if(tabId === 'submission') {
+                generateCanvasReport();
+            }
+        }
+
+        // Calculation Engine
+        function updateSim() {
+            // Read Budgets
+            const b1 = parseInt(document.getElementById('slider-b1').value);
+            const b2 = parseInt(document.getElementById('slider-b2').value);
+            const b3 = parseInt(document.getElementById('slider-b3').value);
+            const b4 = parseInt(document.getElementById('slider-b4').value);
+            const b5 = parseInt(document.getElementById('slider-b5').value);
+            const b6 = parseInt(document.getElementById('slider-b6').value);
+
+            // Update Budget Displays
+            document.getElementById('val-b1').innerText = '$' + b1.toLocaleString();
+            document.getElementById('val-b2').innerText = '$' + b2.toLocaleString();
+            document.getElementById('val-b3').innerText = '$' + b3.toLocaleString();
+            document.getElementById('val-b4').innerText = '$' + b4.toLocaleString();
+            document.getElementById('val-b5').innerText = '$' + b5.toLocaleString();
+            document.getElementById('val-b6').innerText = '$' + b6.toLocaleString();
+
+            const totalBudget = b1 + b2 + b3 + b4 + b5 + b6;
+            const remaining = 350000 - totalBudget;
+            
+            document.getElementById('total-allocated').innerText = '$' + totalBudget.toLocaleString();
+            document.getElementById('budget-remaining').innerText = '$' + remaining.toLocaleString();
+
+            const budgetBanner = document.getElementById('budget-banner');
+            if (totalBudget > 350000) {
+                budgetBanner.className = 'budget-banner budget-over';
+                budgetBanner.innerHTML = '<span>⚠️ Budget Exceeded by $' + Math.abs(remaining).toLocaleString() + '</span><span>Reduce allocations to balance $350,000 total</span>';
+            } else {
+                budgetBanner.className = 'budget-banner budget-valid';
+                budgetBanner.innerHTML = '<span>Total Allocated: $' + totalBudget.toLocaleString() + '</span><span>Remaining: $' + remaining.toLocaleString() + '</span>';
+            }
+
+            // Read Prices
+            const p1 = parseFloat(document.getElementById('slider-p1').value);
+            const p2 = parseFloat(document.getElementById('slider-p2').value);
+            const p3 = parseFloat(document.getElementById('slider-p3').value);
+            const p4 = parseFloat(document.getElementById('slider-p4').value);
+
+            document.getElementById('val-p1').innerText = '$' + p1.toFixed(2);
+            document.getElementById('val-p2').innerText = '$' + p2.toFixed(2);
+            document.getElementById('val-p3').innerText = '$' + p3.toFixed(2);
+            document.getElementById('val-p4').innerText = '$' + p4.toFixed(2);
+
+            // Calculate Volume Demands with Price Elasticity & Marketing Drivers
+            // Base Volumes: FIT=26000, Corp=14000, MICE=16050, GIT=6000
+            
+            // FIT Elasticity & Mktg lift
+            const fitPriceFactor = 1 - ((p1 - 245) / 245) * 0.85;
+            const fitMktgLift = 1 + ((b1 - 70000)/70000)*0.08 + ((b2 - 85000)/85000)*0.09 + ((b3 - 45000)/45000)*0.05;
+            let rn_fit = Math.round(26000 * fitPriceFactor * fitMktgLift);
+
+            // Corp Elasticity & Mktg lift
+            const corpPriceFactor = 1 - ((p2 - 210) / 210) * 1.1;
+            const corpMktgLift = 1 + ((b1 - 70000)/70000)*0.04 + ((b2 - 85000)/85000)*0.04;
+            let rn_corp = Math.round(14000 * corpPriceFactor * corpMktgLift);
+
+            // MICE Elasticity & Mktg lift (heavily driven by b4)
+            const micePriceFactor = 1 - ((p3 - 185) / 185) * 0.95;
+            const miceMktgLift = 1 + ((b4 - 90000)/90000)*0.18 + ((b5 - 30000)/30000)*0.03;
+            let rn_mice = Math.round(16050 * micePriceFactor * miceMktgLift);
+
+            // GIT Elasticity
+            const gitPriceFactor = 1 - ((p4 - 155) / 155) * 1.3;
+            let rn_git = Math.round(6000 * gitPriceFactor);
+
+            // Apply Scenario Impact
+            const s1 = document.querySelector('input[name="scen1"]:checked')?.value || 'A';
+            const s2 = document.querySelector('input[name="scen2"]:checked')?.value || 'A';
+            const s3 = document.querySelector('input[name="scen3"]:checked')?.value || 'A';
+
+            if (s1 === 'A') { rn_mice += 150; }
+            else if (s1 === 'B') { rn_mice += 250; }
+            else if (s1 === 'C') { rn_mice -= 450; }
+
+            if (s2 === 'A') { rn_fit += 1200; }
+            else if (s2 === 'B') { rn_fit += 600; }
+            else if (s2 === 'C') { rn_fit += 400; }
+
+            if (s3 === 'A') { rn_fit += 500; }
+            else if (s3 === 'B') { rn_mice += 350; }
+
+            // Cap total capacity: 250 rooms * 365 = 91,250 max room nights
+            const totalRN = Math.min(91250 * 0.95, Math.max(45000, rn_fit + rn_corp + rn_mice + rn_git));
+            const occPct = (totalRN / (250 * 365)) * 100;
+
+            // Total Room Revenue & Blended ADR
+            const grossRoomRev = (rn_fit * p1) + (rn_corp * p2) + (rn_mice * p3) + (rn_git * p4);
+            const blendedADR = grossRoomRev / totalRN;
+            const revPAR = (occPct / 100) * blendedADR;
+
+            // STR CompSet RGI (CompSet benchmark ADR=$215, Occ=71.6%, RevPAR=$154.00)
+            const compRevPAR = 154.00;
+            const rgi = (revPAR / compRevPAR) * 100;
+
+            // Ancillary F&B (MICE generates $85/RN, FIT/Corp generate $40/RN, GIT generates $15/RN)
+            const fbRev = (rn_mice * 85) + ((rn_fit + rn_corp) * 40) + (rn_git * 15);
+            const totPropRev = grossRoomRev + fbRev;
+
+            // Channel / Acquisition Cost
+            let otaRate = (s2 === 'A') ? 0.155 : 0.125;
+            const acqCost = (rn_fit * p1 * otaRate) + (rn_corp * p2 * 0.08) + (rn_mice * p3 * 0.045) + (rn_git * p4 * 0.20);
+            const netMargin = totPropRev - acqCost - totalBudget;
+
+            // Update UI KPIs
+            document.getElementById('kpi-occ').innerText = occPct.toFixed(1) + '%';
+            const occDiff = occPct - 68.0;
+            document.getElementById('kpi-occ-diff').innerText = (occDiff >= 0 ? '+' : '') + occDiff.toFixed(1) + '% vs Baseline';
+            document.getElementById('kpi-occ-diff').className = 'kpi-sub ' + (occDiff >= 0 ? 'text-success' : 'text-danger');
+
+            document.getElementById('kpi-adr').innerText = '$' + blendedADR.toFixed(2);
+            const adrDiff = blendedADR - 215.0;
+            document.getElementById('kpi-adr-diff').innerText = (adrDiff >= 0 ? '+' : '') + '$' + adrDiff.toFixed(2) + ' vs Baseline';
+
+            document.getElementById('kpi-revpar').innerText = '$' + revPAR.toFixed(2);
+            document.getElementById('kpi-rgi').innerText = rgi.toFixed(1);
+            if (rgi >= 100) {
+                document.getElementById('kpi-rgi').className = 'kpi-value text-success';
+                document.getElementById('kpi-rgi-status').innerText = 'Outperforming CompSet Fair Share!';
+                document.getElementById('kpi-rgi-status').className = 'kpi-sub text-success';
+            } else {
+                document.getElementById('kpi-rgi').className = 'kpi-value text-danger';
+                document.getElementById('kpi-rgi-status').innerText = 'Underperforming CompSet (Target >= 100.0)';
+                document.getElementById('kpi-rgi-status').className = 'kpi-sub text-danger';
+            }
+
+            // Financial Summary
+            document.getElementById('fin-gross-rev').innerText = '$' + Math.round(grossRoomRev).toLocaleString();
+            document.getElementById('fin-fb-rev').innerText = '$' + Math.round(fbRev).toLocaleString();
+            document.getElementById('fin-tot-rev').innerText = '$' + Math.round(totPropRev).toLocaleString();
+            document.getElementById('fin-acq-cost').innerText = '-$' + Math.round(acqCost).toLocaleString();
+            document.getElementById('fin-mktg-exp').innerText = '-$' + totalBudget.toLocaleString();
+            document.getElementById('fin-net-margin').innerText = '$' + Math.round(netMargin).toLocaleString();
+
+            generateCanvasReport();
+        }
+
+        function generateCanvasReport() {
+            const name = document.getElementById('student-name')?.value || '[Student Name]';
+            const sId = document.getElementById('student-id')?.value || '[Student ID]';
+            const rationale = document.getElementById('student-rationale')?.value || '[No rationale entered yet]';
+
+            const occ = document.getElementById('kpi-occ').innerText;
+            const adr = document.getElementById('kpi-adr').innerText;
+            const revpar = document.getElementById('kpi-revpar').innerText;
+            const rgi = document.getElementById('kpi-rgi').innerText;
+            const totalRev = document.getElementById('fin-tot-rev').innerText;
+            const netMargin = document.getElementById('fin-net-margin').innerText;
+            const allocated = document.getElementById('total-allocated').innerText;
+
+            const b1 = document.getElementById('val-b1').innerText;
+            const b2 = document.getElementById('val-b2').innerText;
+            const b3 = document.getElementById('val-b3').innerText;
+            const b4 = document.getElementById('val-b4').innerText;
+            const b5 = document.getElementById('val-b5').innerText;
+            const b6 = document.getElementById('val-b6').innerText;
+
+            const p1 = document.getElementById('val-p1').innerText;
+            const p2 = document.getElementById('val-p2').innerText;
+            const p3 = document.getElementById('val-p3').innerText;
+            const p4 = document.getElementById('val-p4').innerText;
+
+            const s1 = document.querySelector('input[name="scen1"]:checked')?.value || 'A';
+            const s2 = document.querySelector('input[name="scen2"]:checked')?.value || 'A';
+            const s3 = document.querySelector('input[name="scen3"]:checked')?.value || 'A';
+
+            const report = `========================================================
+UTAH TECH UNIVERSITY • HOSP 3150: MARKETING PLAN SIMULATION
+Student Name: ${name} | ID: ${sId}
+Course: HOSP 3150 Hospitality & Tourism Marketing (Fall 2026)
+Property: The Grandview Resort & Conference Center (Autograph Collection)
+========================================================
+
+1. FORECASTED KEY PERFORMANCE METRICS:
+- Forecasted Occupancy:   ${occ} (Baseline: 68.0%)
+- Forecasted Blended ADR: ${adr} (Baseline: $215.00)
+- Forecasted RevPAR:      ${revpar} (Target: >$155.00)
+- STR RevPAR Index (RGI):  ${rgi} (Baseline: 96.2 | Goal: >=100.0)
+- Total Property Revenue: ${totalRev}
+- Net Commercial Margin:  ${netMargin}
+
+2. MARKETING BUDGET ALLOCATION (Total: ${allocated} / $350,000):
+- Marriott Bonvoy & Brand Direct: ${b1}
+- Paid Search & Metasearch (SEM): ${b2}
+- Social, Content & Influencer:   ${b3}
+- MICE Group Sales & Cvent Ads:   ${b4}
+- Local PR, Events & DMO Co-op:   ${b5}
+- Strategic Contingency Reserve:  ${b6}
+
+3. SEGMENT PRICING STRATEGY (TARGET ADR):
+- Transient Leisure (FIT):       ${p1}
+- Corporate Individual:          ${p2}
+- Group & Association (MICE):    ${p3}
+- Wholesale / Tour Series (GIT): ${p4}
+
+4. STRATEGIC SCENARIO DECISIONS:
+- Q1 Tech Association Attrition: Option ${s1}
+- Q2 OTA Flash Sale Response:     Option ${s2}
+- Q3 Chicago Direct Flight Pivot: Option ${s3}
+
+5. STRATEGIC RATIONALE & EXECUTION JUSTIFICATION:
+${rationale}
+========================================================`;
+
+            document.getElementById('canvas-export-box').innerText = report;
+        }
+
+        function copyReport() {
+            generateCanvasReport();
+            const text = document.getElementById('canvas-export-box').innerText;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast();
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                alert('Please copy text directly from the report box.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 3000);
+            }
+        }
+
+        function downloadReport() {
+            generateCanvasReport();
+            const text = document.getElementById('canvas-export-box').innerText;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'HOSP3150_Marketing_Plan_Submission.txt';
+            a.click();
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            updateSim();
+        };
+    </script>
+</body>
+</html>
